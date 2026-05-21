@@ -1,0 +1,196 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden; /* Prevent scrollbars from canvas */
+    background-color: #1a1a1a; /* Dark background behind canvas */
+    font-family: 'Inter', sans-serif;
+    color: #e0e0e0;
+}
+
+/* Canvas Styling */
+#gameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    cursor: grab; /* Indicate draggable surface */
+}
+
+#gameCanvas:active {
+    cursor: grabbing;
+}
+
+/* UI Overlay Container */
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10;
+    pointer-events: none; /* Let clicks pass through to canvas by default */
+}
+
+/* Re-enable pointer events for actual UI elements so they can be clicked */
+.top-hud, .right-panel, .bottom-notifications {
+    pointer-events: auto;
+}
+
+/* Top HUD Styling */
+.top-hud {
+    display: flex;
+    align-items: center;
+    background: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    gap: 20px;
+    height: 60px;
+}
+
+.stat-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.stat-title {
+    color: #f39c12; /* Brand orange */
+    font-weight: 800;
+    margin-right: 20px;
+}
+
+.highlight-money {
+    color: #2ecc71; /* Green for money */
+}
+
+/* Right Panel Styling */
+.right-panel {
+    position: absolute;
+    top: 80px;
+    right: 20px;
+    width: 300px;
+    background: rgba(25, 25, 25, 0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.panel-tabs {
+    display: flex;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #888;
+    padding: 12px 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    color: #fff;
+    border-bottom: 2px solid #f39c12;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-btn:hover:not(.active) {
+    color: #ccc;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.panel-content {
+    padding: 20px;
+}
+
+.panel-content h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.build-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.build-item, .hire-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.build-item:hover, .hire-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #f39c12;
+}
+
+.item-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.item-cost {
+    color: #e74c3c;
+    font-weight: 800;
+    font-size: 0.85rem;
+}
+
+/* Bottom Notifications */
+.bottom-notifications {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.notification-pill {
+    background: rgba(20, 20, 20, 0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    animation: slideUpFade 0.3s ease-out;
+}
+
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

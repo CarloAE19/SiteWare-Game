@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse Tycoon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <!-- Background Canvas for Isometric Rendering -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- UI Overlay Layer -->
+    <div id="ui-layer">
+        
+        <!-- Top HUD for Stats -->
+        <header class="top-hud">
+            <div class="stat-group">
+                <span class="stat-icon">🏢</span>
+                <span class="stat-title">Warehouse Tycoon</span>
+            </div>
+            <div class="stat-group highlight-money">
+                <span class="stat-icon">💰</span>
+                <span id="money-display">$1,500</span>
+            </div>
+            <div class="stat-group">
+                <span class="stat-icon">📅</span>
+                <span id="day-display">Day 1</span>
+            </div>
+            <div class="stat-group">
+                <span class="stat-icon">📦</span>
+                <span id="inventory-display">0/100</span>
+            </div>
+            <div style="flex-grow: 1;"></div>
+            <button id="edit-mode-btn" style="background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: bold; cursor: pointer; transition: background 0.3s;">EDIT MODE: OFF</button>
+        </header>
+
+        <!-- Right Side Panel for Build/Management -->
+        <aside class="right-panel">
+            <div class="panel-tabs">
+                <button class="tab-btn active" id="tab-btn-build">Build</button>
+                <button class="tab-btn" id="tab-btn-staff">Staff</button>
+                <button class="tab-btn" id="tab-btn-tasks">Tasks</button>
+            </div>
+            
+            <!-- BUILD TAB CONTENT -->
+            <div class="panel-content" id="tab-content-build">
+                <h3>Construct Zones</h3>
+                <ul class="build-list">
+                    <li class="build-item" data-type="receiving" data-cost="500">
+                        <span class="item-name">Receiving Dock</span>
+                        <span class="item-cost">$500</span>
+                    </li>
+                    <li class="build-item" data-type="storage" data-cost="800">
+                        <span class="item-name">Bulk Storage</span>
+                        <span class="item-cost">$800</span>
+                    </li>
+                    <li class="build-item" data-type="shipping" data-cost="600">
+                        <span class="item-name">Shipping Bay</span>
+                        <span class="item-cost">$600</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- STAFF TAB CONTENT -->
+            <div class="panel-content" id="tab-content-staff" style="display: none;">
+                <h3>Hire Personnel</h3>
+                <ul class="build-list">
+                    <li class="hire-item" data-type="worker" data-cost="200">
+                        <span class="item-name">Worker</span>
+                        <span class="item-cost">$200</span>
+                    </li>
+                    <li class="hire-item" data-type="robot" data-cost="600">
+                        <span class="item-name">Robot (Slow, Steady)</span>
+                        <span class="item-cost">$600</span>
+                    </li>
+                    <li class="hire-item" data-type="forklift" data-cost="1200">
+                        <span class="item-name">Forklift (Fast)</span>
+                        <span class="item-cost">$1200</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- TASKS TAB CONTENT -->
+            <div class="panel-content" id="tab-content-tasks" style="display: none;">
+                <h3>Active Tasks</h3>
+                <ul id="tasks-list" class="build-list" style="margin-top: 10px; font-size: 0.85rem;"></ul>
+            </div>
+        </aside>
+
+        <!-- Bottom Notification Area -->
+        <div class="bottom-notifications">
+            <div class="notification-pill">
+                <span class="icon">ℹ️</span> System initialized. Awaiting orders.
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Game Engine -->
+    <script src="engine.js"></script>
+</body>
+</html>
